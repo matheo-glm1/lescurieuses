@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mentions légales — Les Curieuses</title>
 <meta name="description" content="Mentions légales du site Les Curieuses.">
@@ -22,7 +24,7 @@
   .todo { background: #FFF3C4; padding: 0 4px; border-radius: 3px; }
 </style>
 </head>
-<body>
+<body class="nav-solid">
 <div id="nav-placeholder"></div>
 
 <div class="page-header">
@@ -34,17 +36,17 @@
   <h2>Éditeur du site</h2>
   <p>Le site est édité par l'association <strong>Les Curieuses</strong>, association loi 1901.</p>
   <ul>
-    <li>Siège social : <span class="todo">[À compléter : adresse du siège]</span></li>
-    <li>Numéro RNA : <span class="todo">[À compléter : W…]</span></li>
-    <li>SIRET : <span class="todo">[À compléter : si l’association en a un]</span></li>
+    <li>Siège social : <span class="todo"></span></li>
+    <li>Numéro RNA : <span class="todo"></span></li>
+    <li>SIRET : <span class="todo"></span></li>
     <li>Email : <a href="mailto:lescurieuses2026@gmail.com">lescurieuses2026@gmail.com</a></li>
   </ul>
 
   <h2>Directeur de la publication</h2>
-  <p><span class="todo">[À compléter : nom du ou de la président.e]</span>, en qualité de président.e de l'association.</p>
+  <p><span class="todo">GUILLEMIN Mathéo</span>, en qualité de président.e de l'association.</p>
 
   <h2>Hébergement</h2>
-  <p><span class="todo">[À compléter : nom de l’hébergeur, adresse, téléphone (ex. GitHub Pages, Netlify, OVH…)]</span></p>
+  <p><span class="todo">GitHub Pages et OVH</span></p>
 
   <h2>Propriété intellectuelle</h2>
   <p>L'ensemble des contenus de ce site (textes, visuels, logo) est la propriété de l'association Les Curieuses, sauf mention contraire. Toute reproduction sans autorisation préalable est interdite.</p>
@@ -56,11 +58,5 @@
 <div id="footer-placeholder"></div>
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const navbar = document.getElementById('navbar');
-    if (navbar) navbar.classList.add('solid');
-  });
-</script>
 </body>
 </html>

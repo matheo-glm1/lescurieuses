@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — Les Curieuses</title>
 <meta name="description" content="Accueillir une intervention, devenir partenaire ou intervenant.e : rejoignez Les Curieuses.">
@@ -194,7 +196,7 @@
   }
 </style>
 </head>
-<body>
+<body class="nav-solid">
 <div id="nav-placeholder"></div>
 
 <div class="page-header">
@@ -231,20 +233,20 @@
         <div class="form-row">
           <div class="form-group">
             <label>Prénom <span class="form-required">*</span></label>
-            <input type="text" name="prenom" placeholder="Marie" required>
+            <input type="text" name="prenom" placeholder="Marie" maxlength="120" autocomplete="given-name" required>
           </div>
           <div class="form-group">
             <label>Nom <span class="form-required">*</span></label>
-            <input type="text" name="nom" placeholder="Dupont" required>
+            <input type="text" name="nom" placeholder="Dupont" maxlength="120" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
           <label>Email professionnel <span class="form-required">*</span></label>
-          <input type="email" name="email" placeholder="m.dupont@ecole.fr" required>
+          <input type="email" name="email" placeholder="m.dupont@ecole.fr" maxlength="254" autocomplete="email" required>
         </div>
         <div class="form-group">
           <label>Nom de l'établissement <span class="form-required">*</span></label>
-          <input type="text" name="etablissement" placeholder="Collège Jean Moulin, Bordeaux" required>
+          <input type="text" name="etablissement" placeholder="Collège Jean Moulin, Bordeaux" maxlength="120" autocomplete="organization" required>
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -259,12 +261,15 @@
           </div>
           <div class="form-group">
             <label>Nombre d'élèves estimé</label>
-            <input type="number" name="eleves" placeholder="ex. 30">
+            <input type="number" name="eleves" placeholder="ex. 30" min="1" max="2000" step="1">
           </div>
         </div>
         <div class="form-group">
           <label>Message (besoins particuliers, disponibilités...)</label>
-          <textarea name="message" placeholder="Nous sommes disponibles à partir de janvier, avec 2 classes de 4e..."></textarea>
+          <textarea maxlength="3000" name="message" placeholder="Nous sommes disponibles à partir de janvier, avec 2 classes de 4e..."></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="form-submit">Envoyer ma demande</button>
         <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite.html" style="color: inherit;">politique de confidentialité</a>.</p>
@@ -290,21 +295,21 @@
         <div class="form-row">
           <div class="form-group">
             <label>Prénom <span class="form-required">*</span></label>
-            <input name="prenom" type="text" placeholder="Marie" required>
+            <input name="prenom" type="text" placeholder="Marie" maxlength="120" autocomplete="given-name" required>
           </div>
           <div class="form-group">
             <label>Nom <span class="form-required">*</span></label>
-            <input name="nom" type="text" placeholder="Dupont" required>
+            <input name="nom" type="text" placeholder="Dupont" maxlength="120" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
           <label>Email professionnel <span class="form-required">*</span></label>
-          <input name="email" type="email" placeholder="m.dupont@entreprise.com" required>
+          <input name="email" type="email" placeholder="m.dupont@entreprise.com" maxlength="254" autocomplete="email" required>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Entreprise <span class="form-required">*</span></label>
-            <input name="entreprise" type="text" placeholder="Ex. Airbus, Total Energies..." required>
+            <input name="entreprise" type="text" placeholder="Ex. Airbus, Total Energies..." maxlength="120" autocomplete="organization" required>
           </div>
           <div class="form-group">
             <label>Secteur</label>
@@ -327,7 +332,10 @@
         </div>
         <div class="form-group">
           <label>Message</label>
-          <textarea name="message" placeholder="Dites-nous en plus sur votre démarche RSE et ce que vous envisagez..."></textarea>
+          <textarea maxlength="3000" name="message" placeholder="Dites-nous en plus sur votre démarche RSE et ce que vous envisagez..."></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="form-submit">Nous contacter</button>
         <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite.html" style="color: inherit;">politique de confidentialité</a>.</p>
@@ -353,21 +361,21 @@
         <div class="form-row">
           <div class="form-group">
             <label>Prénom <span class="form-required">*</span></label>
-            <input name="prenom" type="text" placeholder="Clara" required>
+            <input name="prenom" type="text" placeholder="Clara" maxlength="120" autocomplete="given-name" required>
           </div>
           <div class="form-group">
             <label>Nom <span class="form-required">*</span></label>
-            <input name="nom" type="text" placeholder="Martin" required>
+            <input name="nom" type="text" placeholder="Martin" maxlength="120" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
           <label>Email <span class="form-required">*</span></label>
-          <input name="email" type="email" placeholder="clara.martin@student.ecole.fr" required>
+          <input name="email" type="email" placeholder="clara.martin@student.ecole.fr" maxlength="254" autocomplete="email" required>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>École / Université <span class="form-required">*</span></label>
-            <input name="ecole" type="text" placeholder="Ex. INSA Lyon, Polytechnique..." required>
+            <input name="ecole" type="text" placeholder="Ex. INSA Lyon, Polytechnique..." maxlength="120" autocomplete="organization" required>
           </div>
           <div class="form-group">
             <label>Spécialité</label>
@@ -387,7 +395,10 @@
         </div>
         <div class="form-group">
           <label>Pourquoi voulez-vous rejoindre Les Curieuses ?</label>
-          <textarea name="motivation" placeholder="Parlez-nous de votre motivation..."></textarea>
+          <textarea maxlength="3000" name="motivation" placeholder="Parlez-nous de votre motivation..."></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="form-submit">Envoyer ma candidature</button>
         <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite.html" style="color: inherit;">politique de confidentialité</a>.</p>
@@ -462,98 +473,6 @@
 <div id="footer-placeholder"></div>
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const navbar = document.getElementById('navbar');
-    if (navbar) navbar.classList.add('solid');
-
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    // Forms
-    // Les demandes sont envoyées par FormSubmit (formsubmit.co) directement sur CONTACT_EMAIL.
-    // Au tout premier envoi, FormSubmit envoie un email d'activation à cette adresse : il faut cliquer sur le lien.
-    const CONTACT_EMAIL = 'lescurieuses2026@gmail.com';
-    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
-    const FORM_SUBJECTS = {
-      etablissement: "Demande d'intervention",
-      partenaire: 'Demande de partenariat',
-      intervenir: 'Candidature intervenant.e'
-    };
-
-    ['etablissement', 'partenaire', 'intervenir'].forEach(id => {
-      const form = document.getElementById('form-' + id);
-      const success = document.getElementById('success-' + id);
-      if (!form) return;
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const data = new FormData(form);
-        data.append('formulaire', FORM_SUBJECTS[id]);
-        data.append('_subject', FORM_SUBJECTS[id] + ' — site Les Curieuses');
-        data.append('_template', 'table');
-        if (data.get('email')) data.append('_replyto', data.get('email'));
-        const fields = [...form.children].filter(child => child !== success);
-
-        // Confirmation affichée tout de suite ; l'envoi se termine en arrière-plan.
-        // Le message de succès est dans le formulaire : on cache les champs, pas le formulaire entier
-        fields.forEach(child => { child.style.display = 'none'; });
-        success.style.display = 'block';
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        try {
-          // keepalive : l'envoi continue même si le visiteur quitte la page
-          const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' }, keepalive: true });
-          const json = await res.json().catch(() => ({}));
-          if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || res.status);
-        } catch (err) {
-          // En cas d'échec, on réaffiche le formulaire rempli pour que rien ne soit perdu
-          console.error('Envoi du formulaire échoué :', err.message);
-          success.style.display = 'none';
-          fields.forEach(child => { child.style.display = ''; });
-          alert("L'envoi a échoué. Vous pouvez réessayer ou nous écrire directement à " + CONTACT_EMAIL);
-        }
-      });
-    });
-
-    // FAQ accordion
-    document.querySelectorAll('.faq-q').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        const answer = item.querySelector('.faq-a');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach(i => {
-          i.classList.remove('open');
-          i.querySelector('.faq-a').style.maxHeight = null;
-        });
-        if (!isOpen) {
-          item.classList.add('open');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    });
-
-    // Handle hash navigation (e.g. contact.html#partenaire)
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'partenaire' || hash === 'intervenir') {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const btn = document.querySelector(`[data-tab="${hash}"]`);
-      if (btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        document.getElementById('tab-' + hash).classList.add('active');
-      }
-    }
-  });
-</script>
+<script src="js/contact.js"></script>
 </body>
 </html>
