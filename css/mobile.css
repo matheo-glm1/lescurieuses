@@ -1,0 +1,183 @@
+/* Ergonomie téléphone et tablette.
+   Chargé APRÈS le <style> de chaque page pour pouvoir ajuster ses règles. */
+
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: rgba(45,27,105,0.12); }
+a, button, input, select, textarea, label { touch-action: manipulation; }
+
+/* Écrans tactiles : pas d'effet de survol qui reste « collé » après un appui */
+@media (hover: none) {
+  .card:hover, .levier-card:hover, .domaine-card:hover, .financement-item:hover,
+  .age-card:hover, .member-card:hover, .rejoindre-card:hover, .contact-item:hover,
+  .btn-primary:hover, .nav-cta:hover, .form-submit:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-primary:active, .btn-secondary:active, .btn-ghost:active, .form-submit:active { transform: scale(0.98); }
+}
+
+@media (max-width: 768px) {
+
+  /* ---- NAVIGATION ---- */
+  /* backdrop-filter empêchait le menu plein écran de couvrir la page (il ne faisait que 60 px de haut) */
+  nav.scrolled, nav.solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  nav { padding: 12px 20px; min-height: 64px; }
+  nav.scrolled, nav.solid { padding: 12px 20px; }
+  .nav-logo, .burger { position: relative; z-index: 2; }
+  .burger {
+    width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    margin-right: -10px;
+    border-radius: 12px;
+  }
+  .nav-links {
+    z-index: 1;
+    padding: 96px 24px 40px;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 56px;
+    font-size: 1.25rem;
+    border-radius: 14px;
+  }
+  .nav-links .nav-cta { margin-top: 16px; padding: 16px 24px !important; color: var(--violet) !important; }
+
+  body.menu-open { overflow: hidden; }
+  body.menu-open .nav-logo { color: var(--white) !important; }
+  body.menu-open .burger span { background: var(--white) !important; }
+  body.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  body.menu-open .burger span:nth-child(2) { opacity: 0; }
+  body.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ---- MISE EN PAGE GÉNÉRALE ---- */
+  section { padding: 56px 20px; }
+  .page-header { padding: 104px 20px 52px; }
+  .page-header-sub { font-size: 0.975rem; }
+  .section-sub { font-size: 0.975rem; }
+
+  /* Boutons pleine largeur, faciles à toucher */
+  .btn-primary, .btn-secondary, .btn-ghost, .form-submit {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 24px;
+    text-align: center;
+  }
+  .hero-actions, .intro-actions { flex-direction: column; gap: 12px; }
+
+  /* ---- PIED DE PAGE ---- */
+  footer { padding: 48px 20px 32px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-bottom: 32px; margin-bottom: 24px; }
+  .footer-top > div:first-child { grid-column: 1 / -1; }
+  .footer-col ul { gap: 0; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+  .footer-legal { flex-direction: column; gap: 0; align-items: center; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
+
+  /* ---- ACCUEIL ---- */
+  .hero { min-height: 100svh; padding: 104px 20px 64px; }
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 3.25rem); margin-bottom: 20px; }
+  .hero-sub { font-size: 1.0625rem; margin-bottom: 32px; }
+  .hero-scroll { display: none; }
+  .stats-bar { padding: 0 20px; }
+  .stat-item { padding: 22px 18px; }
+  .stat-num { font-size: 2.25rem; }
+  .stat-label { font-size: 0.8125rem; }
+  .stat-item:nth-child(2n) { border-right: none; }
+  .intro-visual { padding: 36px 24px; }
+  .intro-quote { font-size: 1.25rem; }
+  .leviers-grid { margin-top: 36px; gap: 16px; }
+  .levier-card { padding: 28px 22px; }
+  .urgence { padding: 56px 20px; }
+  .urgence-layout { margin-top: 36px; }
+  .urgence-card { flex-direction: column; gap: 10px; padding: 20px; }
+  .cta-band { padding: 44px 20px; }
+  .cta-band > * { width: 100%; }
+
+  /* ---- PROGRAMME ---- */
+  .leviers-list { margin-top: 32px; }
+  .levier-row { padding: 36px 0; }
+  .levier-row-title { font-size: 1.4rem; }
+  .domaines-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+  .domaine-card { padding: 18px 16px; }
+  .modele-layout { gap: 32px; margin-top: 36px; }
+  .financement-item { padding: 20px; gap: 14px; }
+  .gratuit-card { padding: 32px 24px; }
+  .gratuit-title { font-size: 1.5rem; }
+  .ages-row { margin-top: 36px; gap: 16px; }
+  .age-card { padding: 28px 22px; }
+
+  /* ---- ÉQUIPE ---- */
+  .team-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+  .member-card { padding: 28px 22px; }
+  .interv-layout { margin-top: 36px; }
+  .rejoindre-grid { gap: 16px; margin-top: 36px; }
+  .rejoindre-card { padding: 28px 22px; }
+
+  /* ---- IMPACT ---- */
+  .chiffres-grid { margin-top: 36px; }
+  .chiffre-cell { padding: 32px 24px; }
+  .chiffre-num { font-size: 3rem; }
+  .timeline-layout { gap: 24px; margin-top: 32px; }
+  /* Le sommaire latéral devient une rangée de pastilles qui défile */
+  .timeline-nav {
+    display: flex; gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .timeline-nav::-webkit-scrollbar { display: none; }
+  .timeline-nav-item {
+    flex-shrink: 0;
+    border-left: none;
+    margin: 0;
+    padding: 10px 16px;
+    min-height: 44px;
+    display: inline-flex; align-items: center;
+    background: var(--white);
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .timeline-nav-item:hover, .timeline-nav-item.active { padding-left: 16px; background: var(--violet-pale); }
+  .timeline-steps { gap: 16px; }
+  .timeline-step { padding: 24px 22px; gap: 16px; }
+  .step-horizon { justify-self: start; padding: 8px 14px; }
+  .temo-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+  .temo-card { padding: 28px 22px; }
+  .salaire-compare { padding: 24px 20px; }
+
+  /* ---- CONTACT ---- */
+  /* Les 3 onglets ne tenaient pas sur une ligne : on les empile */
+  .tabs-header { flex-direction: column; width: 100%; margin-bottom: 32px; }
+  .tab-btn { min-height: 48px; font-size: 0.9375rem; }
+  .form-layout { gap: 36px; }
+  .form-info h3 { font-size: 1.5rem; }
+  .form-highlights { margin-top: 20px; }
+  /* 16 px minimum : sinon l'iPhone zoome à chaque champ touché */
+  .form-group input, .form-group select, .form-group textarea { font-size: 16px; min-height: 50px; padding: 13px 16px; }
+  .form-group label { font-size: 0.875rem; }
+  .form-submit { align-self: stretch; }
+  .contact-direct-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+  .contact-item { padding: 24px 22px; }
+  .contact-item-value { overflow-wrap: anywhere; }
+  .faq-list { margin-top: 32px; }
+  .faq-q { padding: 20px 0; min-height: 56px; }
+  .faq-chevron { width: 28px; height: 28px; }
+}
+
+/* Petits téléphones */
+@media (max-width: 380px) {
+  section { padding: 48px 16px; }
+  .page-header { padding: 96px 16px 44px; }
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .stats-bar { padding: 0 16px; }
+  .stat-num { font-size: 1.9rem; }
+  .domaines-grid { grid-template-columns: 1fr; }
+  footer { padding-left: 16px; padding-right: 16px; }
+}
