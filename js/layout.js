@@ -35,6 +35,7 @@ const FOOTER_HTML = `
         <li><a href="equipe.html">L'équipe</a></li>
         <li><a href="impact.html">Notre impact</a></li>
         <li><a href="impact.html#chiffres">Les chiffres</a></li>
+        <li><a href="impact.html#enquete">Notre enquête</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -44,6 +45,7 @@ const FOOTER_HTML = `
         <li><a href="contact.html#partenaire">Devenir partenaire</a></li>
         <li><a href="contact.html#intervenir">Intervenir</a></li>
         <li><a href="mailto:lescurieuses2026@gmail.com">Contact direct</a></li>
+        <li><a href="https://www.instagram.com/lescurieuses_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
       </ul>
     </div>
   </div>

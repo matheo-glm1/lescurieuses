@@ -44,6 +44,19 @@
   .chiffre-label { font-size: 0.9375rem; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
   .chiffre-source { font-size: 0.75rem; color: var(--text-muted); }
 
+  /* NOTRE ENQUÊTE */
+  .enquete { background: var(--violet-pale); }
+  .enquete .chiffre-source { color: #5F5F6B; }
+  .enquete-details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; align-items: start; }
+  .enquete-card { background: var(--white); border-radius: 20px; padding: 36px 32px; }
+  .enquete-card h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.4rem; line-height: 1.25; color: var(--violet); margin-bottom: 20px; }
+  .enquete-rows { display: grid; gap: 14px; margin-bottom: 20px; }
+  .enquete-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 0.9375rem; line-height: 1.4; }
+  .enquete-val { font-weight: 600; color: var(--violet); align-self: end; }
+  .enquete-track { grid-column: 1 / -1; display: block; height: 8px; border-radius: 4px; background: var(--violet-pale); overflow: hidden; }
+  .enquete-bar { display: block; height: 100%; border-radius: 4px; background: var(--violet-light); }
+  .enquete-note { margin-top: 24px; }
+
   /* TIMELINE D'IMPACT */
   .timeline-section { background: var(--cream); }
   .timeline-layout {
@@ -167,6 +180,8 @@
 
   @media (max-width: 768px) {
     .chiffres-grid { grid-template-columns: 1fr; }
+    .enquete-details { grid-template-columns: 1fr; }
+    .enquete-card { padding: 28px 22px; }
     .timeline-layout { grid-template-columns: 1fr; }
     .timeline-nav { position: static; }
     .timeline-step { grid-template-columns: 1fr; }
@@ -216,11 +231,77 @@
         <p class="chiffre-source">Eurostat, educ_uoe_grad02, 2015-2024</p>
       </div>
       <div class="chiffre-cell reveal reveal-delay-2">
-        <div class="chiffre-num"><span class="counter" data-target="68">0</span>k€</div>
-        <p class="chiffre-label">Salaire médian annuel d'un·e ingénieur·e les inégalités d'accès sont aussi des inégalités économiques.</p>
-        <p class="chiffre-source">37e enquête IESF 2026 (67 800 €)</p>
+        <div class="chiffre-num"><span class="counter" data-target="44">0</span>%</div>
+        <p class="chiffre-label">ont déjà été témoins ou victimes d'une remarque du type « les sciences, c'est plutôt pour les garçons ».</p>
+        <p class="chiffre-source">Les Curieuses, juillet 2026, 155 répondants</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- NOTRE ENQUÊTE : chiffres déjà publiés sur nos réseaux (affiches 1 à 8) -->
+<section class="enquete" id="enquete">
+  <div class="container">
+    <p class="section-eyebrow reveal">Notre enquête</p>
+    <h2 class="section-title reveal">Ce que vous nous avez répondu</h2>
+    <p class="section-sub reveal">En juillet 2026, 189 personnes, en majorité étudiantes, ont répondu à notre questionnaire sur l'orientation des filles vers les sciences.</p>
+    <div class="chiffres-grid">
+      <div class="chiffre-cell reveal">
+        <div class="chiffre-num">93%</div>
+        <p class="chiffre-label">pensent que le manque de modèles féminins influence l'orientation des filles.</p>
+        <p class="chiffre-source">189 réponses</p>
+      </div>
+      <div class="chiffre-cell reveal reveal-delay-1">
+        <div class="chiffre-num">66%</div>
+        <p class="chiffre-label">estiment que les garçons sont davantage poussés vers les sciences.</p>
+        <p class="chiffre-source">189 réponses</p>
+      </div>
+      <div class="chiffre-cell reveal reveal-delay-2">
+        <div class="chiffre-num">67%</div>
+        <p class="chiffre-label">ont le sentiment que les filles se sous-estiment davantage dans les matières scientifiques.</p>
+        <p class="chiffre-source">187 réponses</p>
+      </div>
+      <div class="chiffre-cell reveal">
+        <div class="chiffre-num">60%</div>
+        <p class="chiffre-label">ont rarement ou jamais entendu parler, à l'école, d'une femme scientifique autre que Marie Curie.</p>
+        <p class="chiffre-source">189 réponses</p>
+      </div>
+      <div class="chiffre-cell reveal reveal-delay-1">
+        <div class="chiffre-num">98%</div>
+        <p class="chiffre-label">encourageraient leur fille à participer à un atelier animé par des étudiantes ingénieures.</p>
+        <p class="chiffre-source">170 réponses</p>
+      </div>
+      <div class="chiffre-cell reveal reveal-delay-2">
+        <div class="chiffre-num">95%</div>
+        <p class="chiffre-label">utiliseraient un outil pédagogique dédié : 57 % « avec plaisir », 38 % « peut-être ».</p>
+        <p class="chiffre-source">148 réponses</p>
+      </div>
+    </div>
+    <div class="enquete-details">
+      <div class="enquete-card reveal">
+        <h3>À quel âge les stéréotypes s'installent-ils ?</h3>
+        <div class="enquete-rows">
+          <div class="enquete-row"><span>Avant 6 ans</span><span class="enquete-val">37 %</span><span class="enquete-track"><span class="enquete-bar" style="width:37%"></span></span></div>
+          <div class="enquete-row"><span>6-10 ans</span><span class="enquete-val">27 %</span><span class="enquete-track"><span class="enquete-bar" style="width:27%"></span></span></div>
+          <div class="enquete-row"><span>11-15 ans</span><span class="enquete-val">27 %</span><span class="enquete-track"><span class="enquete-bar" style="width:27%"></span></span></div>
+          <div class="enquete-row"><span>Après 15 ans</span><span class="enquete-val">9 %</span><span class="enquete-track"><span class="enquete-bar" style="width:9%"></span></span></div>
+        </div>
+        <p class="chiffre-label">La famille est la première source citée (72 %), devant l'école (64 %) et les médias (61 %).</p>
+        <p class="chiffre-source">186 réponses pour l'âge, 189 pour les sources (plusieurs choix possibles)</p>
+      </div>
+      <div class="enquete-card reveal reveal-delay-1">
+        <h3>Où manque-t-il des filles, selon vous ?</h3>
+        <div class="enquete-rows">
+          <div class="enquete-row"><span>Informatique, numérique, IA</span><span class="enquete-val">46</span><span class="enquete-track"><span class="enquete-bar" style="width:100%"></span></span></div>
+          <div class="enquete-row"><span>Ingénierie (mécanique, électronique, aéronautique…)</span><span class="enquete-val">42</span><span class="enquete-track"><span class="enquete-bar" style="width:91.3%"></span></span></div>
+          <div class="enquete-row"><span>Mathématiques, prépas MP</span><span class="enquete-val">37</span><span class="enquete-track"><span class="enquete-bar" style="width:80.4%"></span></span></div>
+          <div class="enquete-row"><span>Physique-chimie</span><span class="enquete-val">19</span><span class="enquete-track"><span class="enquete-bar" style="width:41.3%"></span></span></div>
+          <div class="enquete-row"><span>BTP, bâtiment</span><span class="enquete-val">5</span><span class="enquete-track"><span class="enquete-bar" style="width:10.9%"></span></span></div>
+        </div>
+        <p class="chiffre-source">Nombre de mentions, 155 réponses libres</p>
+      </div>
+    </div>
+    <p class="chiffre-source enquete-note">Enquête Les Curieuses, juillet 2026. Ces résultats décrivent les personnes interrogées, pas l'ensemble de la population.</p>
   </div>
 </section>
 
