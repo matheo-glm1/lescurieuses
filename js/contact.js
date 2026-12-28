@@ -131,6 +131,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Hash navigation (contact.html#partenaire) — liste blanche, pas d'injection de sélecteur
-  const hash = window.location.hash.slice(1);
-  if (hash === 'partenaire' || hash === 'intervenir') activateTab(hash);
+  const openTabFromHash = () => {
+    const hash = window.location.hash.slice(1);
+    if (hash !== 'partenaire' && hash !== 'intervenir') return false;
+    activateTab(hash);
+    return true;
+  };
+  openTabFromHash();
+  // Lien du pied de page cliqué alors qu'on est déjà sur la page contact
+  window.addEventListener('hashchange', () => {
+    if (openTabFromHash()) document.getElementById(window.location.hash.slice(1)).scrollIntoView();
+  });
 });

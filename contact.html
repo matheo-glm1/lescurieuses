@@ -2,15 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lescurieuses.goatcounter.com; connect-src 'self' https://formsubmit.co https://lescurieuses.goatcounter.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | Les Curieuses</title>
-<meta name="description" content="Accueillir une intervention, devenir partenaire ou intervenant.e : rejoignez Les Curieuses.">
-<meta property="og:title" content="Contact — Les Curieuses">
-<meta property="og:description" content="Accueillir une intervention, devenir partenaire ou intervenant.e : rejoignez Les Curieuses.">
+<title>Nous rejoindre | Les Curieuses</title>
+<meta name="description" content="Accueillez gratuitement une intervention dans votre école, devenez partenaire ou intervenez en classe avec Les Curieuses.">
+<meta property="og:title" content="Nous rejoindre | Les Curieuses">
+<meta property="og:description" content="Accueillez gratuitement une intervention dans votre école, devenez partenaire ou intervenez en classe avec Les Curieuses.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<meta property="og:site_name" content="Les Curieuses">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lescurieuses.org/img/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Les Curieuses : les sciences sont faites pour toutes">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://lescurieuses.org/contact">
+<link rel="canonical" href="https://lescurieuses.org/contact">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/img/icone-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://formsubmit.co" crossorigin>
@@ -224,35 +235,35 @@
         <h3>Accueillez Les Curieuses dans votre école</h3>
         <p>Le programme est entièrement gratuit pour les établissements. Nous nous adaptons à votre agenda et à vos niveaux scolaires.</p>
         <div class="form-highlights">
-          <div class="form-highlight"><div class="highlight-dot"></div><div class="highlight-text">Intervention gratuite : déplacements et matériel pris en charge</div></div>
+          <div class="form-highlight"><div class="highlight-dot"></div><div class="highlight-text">Intervention gratuite : déplacements pris en charge</div></div>
           <div class="form-highlight"><div class="highlight-dot"></div><div class="highlight-text">Disponible du primaire au lycée</div></div>
           <div class="form-highlight"><div class="highlight-dot"></div><div class="highlight-text">Formation des enseignants incluse</div></div>
-          <div class="form-highlight"><div class="highlight-dot"></div><div class="highlight-text">Matériel scientifique fourni</div></div>
+          <div class="form-highlight"><div class="highlight-dot"></div><div class="highlight-text">Ateliers réalisés avec le matériel de votre établissement</div></div>
         </div>
       </div>
       <form class="contact-form reveal" id="form-etablissement">
         <div class="form-row">
           <div class="form-group">
-            <label>Prénom <span class="form-required">*</span></label>
-            <input type="text" name="prenom" placeholder="Marie" maxlength="120" autocomplete="given-name" required>
+            <label for="etablissement-prenom">Prénom <span class="form-required">*</span></label>
+            <input id="etablissement-prenom" type="text" name="prenom" placeholder="Marie" maxlength="120" autocomplete="given-name" required>
           </div>
           <div class="form-group">
-            <label>Nom <span class="form-required">*</span></label>
-            <input type="text" name="nom" placeholder="Dupont" maxlength="120" autocomplete="family-name" required>
+            <label for="etablissement-nom">Nom <span class="form-required">*</span></label>
+            <input id="etablissement-nom" type="text" name="nom" placeholder="Dupont" maxlength="120" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
-          <label>Email professionnel <span class="form-required">*</span></label>
-          <input type="email" name="email" placeholder="m.dupont@ecole.fr" maxlength="254" autocomplete="email" required>
+          <label for="etablissement-email">Email professionnel <span class="form-required">*</span></label>
+          <input id="etablissement-email" type="email" name="email" placeholder="m.dupont@ecole.fr" maxlength="254" autocomplete="email" required>
         </div>
         <div class="form-group">
-          <label>Nom de l'établissement <span class="form-required">*</span></label>
-          <input type="text" name="etablissement" placeholder="Collège Jean Moulin, Bordeaux" maxlength="120" autocomplete="organization" required>
+          <label for="etablissement-etablissement">Nom de l'établissement <span class="form-required">*</span></label>
+          <input id="etablissement-etablissement" type="text" name="etablissement" placeholder="Collège Jean Moulin, Bordeaux" maxlength="120" autocomplete="organization" required>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Niveau scolaire <span class="form-required">*</span></label>
-            <select name="niveau" required>
+            <label for="etablissement-niveau">Niveau scolaire <span class="form-required">*</span></label>
+            <select id="etablissement-niveau" name="niveau" required>
               <option value="">Choisir...</option>
               <option>Primaire (CE2–CM2)</option>
               <option>Collège (6e–3e)</option>
@@ -261,19 +272,19 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Nombre d'élèves estimé</label>
-            <input type="number" name="eleves" placeholder="ex. 30" min="1" max="2000" step="1">
+            <label for="etablissement-eleves">Nombre d'élèves estimé</label>
+            <input id="etablissement-eleves" type="number" name="eleves" placeholder="ex. 30" min="1" max="2000" step="1">
           </div>
         </div>
         <div class="form-group">
-          <label>Message (besoins particuliers, disponibilités...)</label>
-          <textarea maxlength="3000" name="message" placeholder="Nous sommes disponibles à partir de janvier, avec 2 classes de 4e..."></textarea>
+          <label for="etablissement-message">Message (besoins particuliers, disponibilités...)</label>
+          <textarea id="etablissement-message" maxlength="3000" name="message" placeholder="Nous sommes disponibles à partir de janvier, avec 2 classes de 4e..."></textarea>
         </div>
         <div class="hp-field" aria-hidden="true">
           <label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="form-submit">Envoyer ma demande</button>
-        <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite.html" style="color: inherit;">politique de confidentialité</a>.</p>
+        <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite" style="color: inherit;">politique de confidentialité</a>.</p>
         <div class="form-success" id="success-etablissement">
           ✓ Votre demande a bien été envoyée ! Nous vous recontactons sous 48h pour organiser les modalités d'intervention.
         </div>
@@ -295,26 +306,26 @@
       <form class="contact-form" id="form-partenaire">
         <div class="form-row">
           <div class="form-group">
-            <label>Prénom <span class="form-required">*</span></label>
-            <input name="prenom" type="text" placeholder="Marie" maxlength="120" autocomplete="given-name" required>
+            <label for="partenaire-prenom">Prénom <span class="form-required">*</span></label>
+            <input id="partenaire-prenom" name="prenom" type="text" placeholder="Marie" maxlength="120" autocomplete="given-name" required>
           </div>
           <div class="form-group">
-            <label>Nom <span class="form-required">*</span></label>
-            <input name="nom" type="text" placeholder="Dupont" maxlength="120" autocomplete="family-name" required>
+            <label for="partenaire-nom">Nom <span class="form-required">*</span></label>
+            <input id="partenaire-nom" name="nom" type="text" placeholder="Dupont" maxlength="120" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
-          <label>Email professionnel <span class="form-required">*</span></label>
-          <input name="email" type="email" placeholder="m.dupont@entreprise.com" maxlength="254" autocomplete="email" required>
+          <label for="partenaire-email">Email professionnel <span class="form-required">*</span></label>
+          <input id="partenaire-email" name="email" type="email" placeholder="m.dupont@entreprise.com" maxlength="254" autocomplete="email" required>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Entreprise <span class="form-required">*</span></label>
-            <input name="entreprise" type="text" placeholder="Ex. Airbus, Total Energies..." maxlength="120" autocomplete="organization" required>
+            <label for="partenaire-entreprise">Entreprise <span class="form-required">*</span></label>
+            <input id="partenaire-entreprise" name="entreprise" type="text" placeholder="Ex. Airbus, Total Energies..." maxlength="120" autocomplete="organization" required>
           </div>
           <div class="form-group">
-            <label>Secteur</label>
-            <select name="secteur">
+            <label for="partenaire-secteur">Secteur</label>
+            <select id="partenaire-secteur" name="secteur">
               <option value="">Choisir...</option>
               <option>Énergie</option><option>Aéronautique</option><option>Chimie</option>
               <option>Numérique</option><option>Génie civil</option><option>Autre</option>
@@ -322,8 +333,8 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Type de soutien envisagé</label>
-          <select name="soutien">
+          <label for="partenaire-soutien">Type de soutien envisagé</label>
+          <select id="partenaire-soutien" name="soutien">
             <option value="">Choisir...</option>
             <option>Mécénat financier</option>
             <option>Prêt de matériel</option>
@@ -332,14 +343,14 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Message</label>
-          <textarea maxlength="3000" name="message" placeholder="Dites-nous en plus sur votre démarche RSE et ce que vous envisagez..."></textarea>
+          <label for="partenaire-message">Message</label>
+          <textarea id="partenaire-message" maxlength="3000" name="message" placeholder="Dites-nous en plus sur votre démarche RSE et ce que vous envisagez..."></textarea>
         </div>
         <div class="hp-field" aria-hidden="true">
           <label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="form-submit">Nous contacter</button>
-        <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite.html" style="color: inherit;">politique de confidentialité</a>.</p>
+        <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite" style="color: inherit;">politique de confidentialité</a>.</p>
         <div class="form-success" id="success-partenaire">
           ✓ Merci pour votre intérêt ! Notre responsable partenariats vous contactera sous 48h.
         </div>
@@ -361,26 +372,26 @@
       <form class="contact-form" id="form-intervenir">
         <div class="form-row">
           <div class="form-group">
-            <label>Prénom <span class="form-required">*</span></label>
-            <input name="prenom" type="text" placeholder="Clara" maxlength="120" autocomplete="given-name" required>
+            <label for="intervenir-prenom">Prénom <span class="form-required">*</span></label>
+            <input id="intervenir-prenom" name="prenom" type="text" placeholder="Clara" maxlength="120" autocomplete="given-name" required>
           </div>
           <div class="form-group">
-            <label>Nom <span class="form-required">*</span></label>
-            <input name="nom" type="text" placeholder="Martin" maxlength="120" autocomplete="family-name" required>
+            <label for="intervenir-nom">Nom <span class="form-required">*</span></label>
+            <input id="intervenir-nom" name="nom" type="text" placeholder="Martin" maxlength="120" autocomplete="family-name" required>
           </div>
         </div>
         <div class="form-group">
-          <label>Email <span class="form-required">*</span></label>
-          <input name="email" type="email" placeholder="clara.martin@student.ecole.fr" maxlength="254" autocomplete="email" required>
+          <label for="intervenir-email">Email <span class="form-required">*</span></label>
+          <input id="intervenir-email" name="email" type="email" placeholder="clara.martin@student.ecole.fr" maxlength="254" autocomplete="email" required>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>École / Université <span class="form-required">*</span></label>
-            <input name="ecole" type="text" placeholder="Ex. INSA Lyon, Polytechnique..." maxlength="120" autocomplete="organization" required>
+            <label for="intervenir-ecole">École / Université <span class="form-required">*</span></label>
+            <input id="intervenir-ecole" name="ecole" type="text" placeholder="Ex. INSA Lyon, Polytechnique..." maxlength="120" autocomplete="organization" required>
           </div>
           <div class="form-group">
-            <label>Spécialité</label>
-            <select name="specialite">
+            <label for="intervenir-specialite">Spécialité</label>
+            <select id="intervenir-specialite" name="specialite">
               <option value="">Choisir...</option>
               <option>Chimie</option><option>Génie civil</option><option>Informatique</option>
               <option>Énergie</option><option>Biomédical</option><option>Aéronautique</option><option>Autre</option>
@@ -388,21 +399,21 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Année d'études</label>
-          <select name="annee">
+          <label for="intervenir-annee">Année d'études</label>
+          <select id="intervenir-annee" name="annee">
             <option value="">Choisir...</option>
             <option>1ère année</option><option>2e année</option><option>3e année (ou plus)</option><option>Master / Doctorat</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Pourquoi voulez-vous rejoindre Les Curieuses ?</label>
-          <textarea maxlength="3000" name="motivation" placeholder="Parlez-nous de votre motivation..."></textarea>
+          <label for="intervenir-motivation">Pourquoi voulez-vous rejoindre Les Curieuses ?</label>
+          <textarea id="intervenir-motivation" maxlength="3000" name="motivation" placeholder="Parlez-nous de votre motivation..."></textarea>
         </div>
         <div class="hp-field" aria-hidden="true">
           <label>Ne pas remplir ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="form-submit">Envoyer ma candidature</button>
-        <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite.html" style="color: inherit;">politique de confidentialité</a>.</p>
+        <p class="form-consent" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">Vos données servent uniquement à traiter votre demande. Voir notre <a href="confidentialite" style="color: inherit;">politique de confidentialité</a>.</p>
         <div class="form-success" id="success-intervenir">
           ✓ Candidature reçue ! Nous revenons vers vous sous une semaine avec les prochaines étapes.
         </div>
@@ -449,7 +460,7 @@
     <div class="faq-list">
       <div class="faq-item reveal">
         <button class="faq-q">Le programme est-il vraiment gratuit pour notre école ?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a"><p class="faq-a-inner">Oui. Les interventions sont entièrement gratuites pour les établissements : les intervenantes, leurs déplacements et le matériel scientifique sont pris en charge par le programme, grâce à nos partenaires et à nos soutiens.</p></div>
+        <div class="faq-a"><p class="faq-a-inner">Oui. Les interventions sont entièrement gratuites pour les établissements : les intervenantes et leurs déplacements sont pris en charge par le programme, grâce à nos partenaires et à nos soutiens. Pour le moment, nous n'avons pas de matériel scientifique : nous utilisons uniquement celui de votre établissement et adaptons les ateliers à ce qui est disponible.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">Combien de temps dure une intervention ?<span class="faq-chevron">▾</span></button>
@@ -457,11 +468,11 @@
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">L'intervention concerne-t-elle uniquement les filles ?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a"><p class="faq-a-inner">Non, nous intervenons auprès de classes mixtes. Nous choisissons de travailler sur les stéréotypes de genre avec toute la classe : les garçons sont aussi vecteurs de changement, et nous pensons que la déconstruction fonctionne mieux collectivement. Mais pendant 45 minutes une activité est dédié uniquement aux filles. Pendant que les garçons sont sensibilisés.</p></div>
+        <div class="faq-a"><p class="faq-a-inner">Non, nous intervenons auprès de classes mixtes. Nous choisissons de travailler sur les stéréotypes de genre avec toute la classe : les garçons sont aussi vecteurs de changement, et nous pensons que la déconstruction fonctionne mieux collectivement. Pendant 45 minutes, une activité est toutefois dédiée uniquement aux filles, pendant que les garçons sont sensibilisés.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">Combien de temps à l'avance faut-il réserver une intervention ?<span class="faq-chevron">▾</span></button>
-        <div class="faq-a"><p class="faq-a-inner">Nous recommandons de nous contacter au moins 3 semaines à l'avance pour pouvoir coordonner les intervenantes disponibles et préparer le matériel. En cas d'urgence, contactez-nous directement par email.</p></div>
+        <div class="faq-a"><p class="faq-a-inner">Nous recommandons de nous contacter au moins 3 semaines à l'avance pour pouvoir coordonner les intervenantes disponibles et voir avec vous quel matériel votre établissement peut mettre à disposition. En cas d'urgence, contactez-nous directement par email.</p></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q">Comment puis-je savoir si le programme a eu de l'impact dans ma classe ?<span class="faq-chevron">▾</span></button>
@@ -475,5 +486,6 @@
 <script src="js/layout.js"></script>
 <script src="js/main.js"></script>
 <script src="js/contact.js"></script>
+<script data-goatcounter="https://lescurieuses.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

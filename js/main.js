@@ -11,10 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Active link highlighting
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  // URL propres : /programme (GitHub Pages sert programme.html) ; les anciennes adresses en .html restent reconnues
+  const currentPage = window.location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '') || './';
   document.querySelectorAll('.nav-links a').forEach(link => {
     const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+    if (href === currentPage) {
       link.classList.add('active');
     }
   });
@@ -87,14 +88,30 @@ document.addEventListener('DOMContentLoaded', () => {
     bars.forEach(b => barObserver.observe(b));
   }
 
+  // Sommaire de la frise (impact.html) : surligne l'étape en cours de lecture
+  const steps = [...document.querySelectorAll('.timeline-nav-item')]
+    .map(item => ({ item, step: document.getElementById(item.hash.slice(1))?.closest('.timeline-step') }))
+    .filter(({ step }) => step);
+  if (steps.length) {
+    const updateSteps = () => {
+      const passed = steps.filter(({ step }) => step.getBoundingClientRect().top < 170);
+      const current = passed[passed.length - 1] || steps[0];
+      steps.forEach(s => s.item.classList.toggle('active', s === current));
+    };
+    window.addEventListener('scroll', updateSteps, { passive: true });
+    updateSteps();
+  }
+
   // Smooth page transitions
   document.querySelectorAll('a[href]').forEach(link => {
     const href = link.getAttribute('href');
     // Uniquement les liens internes relatifs (pas de "javascript:", "//", "http", "mailto", ancres)
-    if (href && /^[a-z0-9-]+\.html(#[\w-]*)?$/i.test(href)) {
+    if (href && /^(\.\/|[a-z0-9-]+(#[\w-]*)?)$/i.test(href)) {
       link.addEventListener('click', (e) => {
         // Let the browser handle new-tab / modified clicks normally
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0 || link.target === '_blank') return;
+        // Lien vers une section de la page déjà ouverte : aucun rechargement, donc pas de fondu (sinon la page reste blanche)
+        if (link.hash && link.pathname === window.location.pathname) return;
         e.preventDefault();
         document.body.style.opacity = '0';
         document.body.style.transition = 'opacity 0.25s ease';
