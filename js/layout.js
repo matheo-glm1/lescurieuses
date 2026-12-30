@@ -50,7 +50,7 @@ const FOOTER_HTML = `
     </div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-copy">© ${new Date().getFullYear()} Les Curieuses. Tous droits réservés.</p>
+    <p class="footer-copy">© ${new Date().getFullYear()} Les Curieuses. Association loi 1901, RNA W601009497. Tous droits réservés.</p>
     <div class="footer-legal">
       <a href="mentions-legales">Mentions légales</a>
       <a href="confidentialite">Politique de confidentialité</a>
